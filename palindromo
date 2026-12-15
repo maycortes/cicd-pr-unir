@@ -1,0 +1,66 @@
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+int Acento( char c) {
+
+    char acentos[] = {160, 130, 161, 162, 163, 181, 144, 214, 224, 233, 237, 243, 250, 193, 201, 205, 211, 218};
+    for (int i = 0; i < sizeof(acentos); i++) {
+        if (c == acentos[i])
+            return 1;
+    }
+    return 0;
+}
+
+int Palindromo(const char *frase) {
+    char lim[101];
+    int j = 0;
+
+    // Eliminar espacios, acentos y pasar a minúsculas
+    for (int i = 0; frase[i] != '\0'; i++) {
+        if (isalpha(frase[i])) {
+            lim[j++] = tolower(frase[i]);
+        }
+    }
+    limp[j] = '\0';
+
+    // Verificar si es palíndromo
+    int len = strlen(lim);
+    for (int i = 0; i < len / 2; i++) {
+        if (lim[i] != lim[len - 1 - i]) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+int main() {
+    char cadena[101];
+    int total = 0;
+    int acentos = 0;
+
+    printf("Ingrese una cadena de caracteres:\n");
+    fgets(cadena, sizeof(cadena), stdin);
+
+    // Eliminar el salto de línea al final si existe
+    size_t len = strlen(cadena);
+    if (cadena[len - 1] == '\n') {
+        cadena[len - 1] = '\0';
+        len--;
+    }
+
+    // Contar caracteres y acentos
+    total = len; // variable 
+    for (int i = 0; i < len; i++) {
+        if ((char)cadena[i] > 127) {
+            acentos++;
+        }
+    }
+
+    // Resultado
+    printf("\nTotal de caracteres: %d\n", total);
+    printf("Número de acentos: %d\n", acentos);
+    printf("¿Es un palíndromo?: %s\n",Palindromo(cadena) ? "Sí" : "No");
+
+    return 0;
+}
